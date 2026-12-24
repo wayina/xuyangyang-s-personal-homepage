@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- 共用部分说明：文档声明、head 里的基础标签、样式表引用、页头、主导航、两列布局外层和页脚都和首页一样，详细注释见 index.html，不再重复。下面只注释本页新增或不同的内容。 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我 - 徐洋洋的个人主页</title> <!-- 浏览器标签页标题，本页是“关于我” -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-overlay">
+            <div class="container">
+                <h1 class="site-name">徐洋洋的个人主页</h1>
+                <p class="site-desc">记录学习，也收藏喜欢的风景图</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html" class="current">关于我</a></li>
+                <li class="has-submenu">
+                    <a href="blog.html">学习笔记</a>
+                    <ul class="submenu">
+                        <li><a href="blog.html#post1">高数：导数公式</a></li>
+                        <li><a href="blog.html#post2">C 语言：数组求和</a></li>
+                        <li><a href="blog.html#post3">数据结构：单链表</a></li>
+                        <li><a href="blog.html#post4">计算机网络：三次握手</a></li>
+                    </ul>
+                </li>
+                <li><a href="album.html">我的相册</a></li>
+                <li><a href="join.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- 面包屑：告诉用户现在在哪一层，最后一项只写文字不加链接 -->
+    <nav class="breadcrumb" aria-label="面包屑导航"> <!-- 面包屑导航，aria-label 是给读屏软件说明这块区域的用途 -->
+        <div class="container"> <!-- 面包屑的版心容器，宽度和全站一致 -->
+            <a href="index.html">首页</a> &gt; <span>关于我</span> <!-- 前面是可点击的“首页”，大于号后面是当前页“关于我”，当前页只显示文字不加链接 -->
+        </div> <!-- 面包屑容器结束 -->
+    </nav> <!-- 面包屑结束 -->
+
+
+
+
+    <div class="main-wrap">
+        <div class="container">
+            <main class="content">
+
+
+
+                <section class="panel"> <!-- 第一个面板：个人简介 -->
+                    <h2 class="panel-title">关于我</h2> <!-- 第一个面板的标题：关于我 -->
+                    <!-- 头像右浮动，左边的文字会自动绕着图片排 -->
+                    <div class="profile"> <!-- 个人简介的图文容器，头像和文字都放在这里 -->
+                    <img src="images/avatar.jpg" alt="白发动漫男生头像" width="200" height="200"> <!-- 本人头像，宽高固定 200×200；alt 是头像的替代文字 -->
+                        <p>大家好，我是徐洋洋，目前就读于河南财经政法大学软件工程专业（专升本）。平时喜欢研究电脑，也喜欢看动漫和插画。</p> <!-- 第一段：姓名、学校、专业和爱好 -->
+                        <p>学 HTML 和 CSS 之前，我觉得网页挺神秘的。这学期跟着课堂里的例子一点点敲，才明白页面是怎么用标签和样式搭起来的。这个网站是我第一次完整做的个人主页，从建文件夹、写标签到调样式，来来回回改了很多次。</p> <!-- 第二段：学 HTML、CSS 和做这个网站的经历 -->
+                        <p>现在页面还有很多不足，比如留言表单还不能真正保存内容。以后想继续学 JavaScript 和后端开发，把网站慢慢补完整。</p> <!-- 第三段：现在的不足和以后想学的东西 -->
+                    </div> <!-- 个人简介文字区结束 -->
+                </section> <!-- 个人简介面板结束 -->
+
+
+
+                <section class="panel"> <!-- 第二个面板：我的技能 -->
+                    <h2 class="panel-title">我的技能</h2> <!-- 第二个面板的标题：我的技能 -->
+                    <!-- 表格边框写在 CSS 里；rowspan 是纵向合并，colspan 是横向合并 -->
+                    <table class="data-table"> <!-- 技能表格，边框合并和隔行颜色由 CSS 控制 -->
+                        <caption>目前掌握的技能清单</caption> <!-- 表格标题，写在表格最上面 -->
+
+                        <thead> <!-- 表格头部分组，用来放列名那一行 -->
+                            <tr> <!-- 表头行 -->
+                                <th>类别</th> <!-- 表头第一列：技能类别 -->
+                                <th>技能</th> <!-- 表头第二列：技能名称 -->
+                                <th>掌握程度</th> <!-- 表头第三列：掌握程度 -->
+                            </tr> <!-- 表头行结束 -->
+                        </thead> <!-- 表格头部分组结束 -->
+
+
+                        <tbody> <!-- 表格主体分组，放所有数据行 -->
+                            <tr> <!-- 第一小组第一行 -->
+                                <td rowspan="3">网页前端基础</td> <!-- 第一列的类别单元格，rowspan 等于 3，表示竖着合并下面两行，只写一次“网页前端基础” -->
+                                <td>HTML 语义化标签与表格、表单</td> <!-- 这个单元格写技能：HTML 语义化标签与表格、表单 -->
+                                <td>会用</td> <!-- HTML 语义化标签的掌握程度：会用 -->
+                            </tr> <!-- 第一小组第一行结束 -->
+                            <tr> <!-- 第一小组第二行，第一列已经被上一格合并占住了，所以只写第二、三列 -->
+                                <td>CSS 盒模型、浮动与定位</td> <!-- 技能：CSS 盒模型、浮动与定位 -->
+                                <td>会用</td> <!-- CSS 盒模型和浮动的掌握程度：会用 -->
+                            </tr> <!-- 第一小组第二行结束 -->
+                            <tr> <!-- 第一小组第三行 -->
+                                <td>图片画廊与多媒体标签</td> <!-- 技能：图片画廊与多媒体标签 -->
+                                <td>会用</td> <!-- 图片画廊和多媒体的掌握程度：会用 -->
+                            </tr> <!-- 第一小组第三行结束 -->
+                            <tr> <!-- 第二小组第一行，开始写“编程语言” -->
+                                <td rowspan="2">编程语言</td> <!-- 类别单元格竖着合并两行，写“编程语言” -->
+                                <td>Java 基础语法</td> <!-- 技能：Java 基础语法 -->
+                                <td>了解</td> <!-- Java 基础语法的掌握程度：了解 -->
+                            </tr> <!-- 第二小组第一行结束 -->
+                            <tr> <!-- 第二小组第二行 -->
+                                <td>Python 基础语法</td> <!-- 技能：Python 基础语法 -->
+                                <td>了解</td> <!-- Python 基础语法的掌握程度：了解 -->
+                            </tr> <!-- 第二小组第二行结束 -->
+                            <tr> <!-- 表格最后一行：说明文字 -->
+                                <td colspan="3">说明：以上为自我评价，会在学习过程中继续更新。</td> <!-- colspan 等于 3，表示横着合并三列，让说明文字占满一整行 -->
+                            </tr> <!-- 表格说明行结束 -->
+                        </tbody> <!-- 表格主体分组结束 -->
+
+
+                    </table> <!-- 技能表格结束 -->
+                </section> <!-- 我的技能面板结束 -->
+
+
+
+                <section class="panel"> <!-- 第三个面板：学习方向 -->
+                    <h2 class="panel-title">学习方向</h2> <!-- 第三个面板的标题：学习方向 -->
+                    <p>短期目标是把 <strong>HTML、CSS</strong> 学扎实，能不看例子独立做一个结构清楚、样式统一的静态网站；长期目标是学习 JavaScript 和后端开发，能做出有真正交互的 Web 项目。</p> <!-- 一段话写短期目标和长期目标 -->
+                </section> <!-- 学习方向面板结束 -->
+
+                <p class="back-link"><a href="index.html">← 返回首页</a></p> <!-- 返回首页的链接，左箭头只是普通文字 -->
+            </main> <!-- 左侧主内容区结束 -->
+
+
+
+            <aside class="sidebar"> <!-- 右侧边栏 -->
+                <div class="widget"> <!-- 侧栏小模块：基本信息 -->
+                    <h3>基本信息</h3> <!-- 基本信息模块的标题 -->
+                    <ul class="info-list"> <!-- 信息列表，每行一个字段；每行里的 span 是灰色的小标签 -->
+                        <li><span>姓名</span>徐洋洋</li> <!-- 基本信息：姓名 -->
+                        <li><span>学校</span>河南财经政法大学</li> <!-- 基本信息：学校 -->
+                        <li><span>专业</span>软件工程（专升本）</li> <!-- 基本信息：专业 -->
+                        <li><span>学号</span>2026325010858</li> <!-- 基本信息：学号 -->
+                    </ul> <!-- 信息列表结束 -->
+                </div> <!-- 基本信息模块结束 -->
+                <div class="widget"> <!-- 侧栏小模块：常用工具 -->
+                    <h3>常用工具</h3> <!-- 常用工具模块的标题 -->
+                    <span class="tag">VS Code</span> <!-- 工具标签：VS Code -->
+                    <span class="tag">浏览器</span> <!-- 工具标签：浏览器 -->
+                    <span class="tag">Git</span> <!-- 工具标签：Git -->
+                    <span class="tag">截图工具</span> <!-- 工具标签：截图工具 -->
+                </div> <!-- 常用工具模块结束 -->
+            </aside> <!-- 右侧边栏结束 -->
+        </div> <!-- 主体版心结束 -->
+    </div> <!-- 主体外层结束 -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 徐洋洋的个人主页</p>
+            <p>河南财经政法大学 · 软件工程（专升本）</p>
+        </div>
+    </footer>
+</body>
+</html>

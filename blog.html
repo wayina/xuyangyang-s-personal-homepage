@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- 共用部分说明：文档声明、head 里的基础标签、页头、主导航、两列布局外层和页脚都和首页一样，详细注释见 index.html，不再重复。面包屑的完整说明见 about.html。下面只注释本页不同的内容。 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习笔记 - 徐洋洋的个人主页</title> <!-- 浏览器标签页标题，本页是“学习笔记” -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-overlay">
+            <div class="container">
+                <h1 class="site-name">徐洋洋的个人主页</h1>
+                <p class="site-desc">记录学习，也收藏喜欢的风景图</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li class="has-submenu">
+                    <a href="blog.html" class="current">学习笔记</a>
+                    <ul class="submenu">
+                        <li><a href="blog.html#post1">高数：导数公式</a></li>
+                        <li><a href="blog.html#post2">C 语言：数组求和</a></li>
+                        <li><a href="blog.html#post3">数据结构：单链表</a></li>
+                        <li><a href="blog.html#post4">计算机网络：三次握手</a></li>
+                    </ul>
+                </li>
+                <li><a href="album.html">我的相册</a></li>
+                <li><a href="join.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="面包屑导航"> <!-- 面包屑导航，结构和关于页一样，这里把最后一项改成“学习笔记” -->
+        <div class="container"> <!-- 面包屑内容：首页链接大于号当前页 -->
+            <a href="index.html">首页</a> &gt; <span>学习笔记</span> <!-- 当前页文字“学习笔记” -->
+        </div> <!-- 面包屑容器结束 -->
+    </nav> <!-- 面包屑结束 -->
+
+
+
+
+    <div class="main-wrap">
+        <div class="container">
+            <main class="content">
+                <!-- 每篇文章都给一个 id，右边的“文章目录”通过锚点跳转 -->
+
+                <article class="post" id="post1"> <!-- 第一篇文章的开始，id 是 post1，右侧文章目录的 #post1 会跳到这里 -->
+                    <img src="images/blog1.jpg" alt="高数导数笔记" width="200" height="120"> <!-- 文章缩略图：高数导数笔记，宽高 200×120 和 CSS 里的图框对应 -->
+                    <h2>高数：导数公式</h2> <!-- 文章标题：导数公式 -->
+                    <p class="meta">2026-11-10 · 分类：高数</p> <!-- 第一篇文章的日期和分类，meta 只是样式名 -->
+                    <p><strong>(x^n)' = n·x^(n-1)</strong>，<strong>(sin x)' = cos x</strong>。复合函数求导用链式法则，别漏掉内层函数的导数。</p> <!-- 正文：导数公式和复合函数求导的重点 -->
+                </article> <!-- 第一篇文章结束 -->
+
+                <article class="post" id="post2"> <!-- 第二篇文章的开始，id 是 post2，对应右侧文章目录的第二项 -->
+                    <img src="images/blog2.jpg" alt="C语言数组求和代码笔记" width="200" height="120"> <!-- 文章缩略图：C 语言数组求和代码笔记 -->
+                    <h2>C 语言：数组求和</h2> <!-- 文章标题：C 语言数组求和 -->
+                    <p class="meta">2026-11-20 · 分类：C语言</p> <!-- 第二篇文章的日期和分类 -->
+                    <p>数组下标从 <strong>0</strong> 开始，循环条件写 <strong>i &lt; n</strong>，不能写成 i &lt;= n；累加前先把 <strong>sum</strong> 置为 0，循环里写 sum += a[i]。</p> <!-- 正文：数组下标、循环边界和 sum 初始化；strong 加粗重点 -->
+                </article> <!-- 第二篇文章结束 -->
+
+                <article class="post" id="post3"> <!-- 第三篇文章的开始，id 是 post3，对应右侧文章目录的第三项 -->
+                    <img src="images/blog3.jpg" alt="数据结构单链表示意图" width="200" height="120"> <!-- 文章缩略图：数据结构单链表示意图 -->
+                    <h2>数据结构：单链表</h2> <!-- 文章标题：单链表 -->
+                    <p class="meta">2026-12-01 · 分类：数据结构</p> <!-- 第三篇文章的日期和分类 -->
+                    <p>单链表每个结点存数据和 <strong>next</strong> 指针。插入时先让新结点指向后继，再改前驱的 next，顺序反了会断链。</p> <!-- 正文：单链表的结点结构和插入顺序 -->
+                </article> <!-- 第三篇文章结束 -->
+
+                <article class="post" id="post4"> <!-- 第四篇文章的开始，id 是 post4，对应右侧文章目录的第四项 -->
+                    <img src="images/blog4.jpg" alt="计算机网络TCP三次握手示意图" width="200" height="120"> <!-- 文章缩略图：计算机网络 TCP 三次握手示意图 -->
+                    <h2>计算机网络：三次握手</h2> <!-- 文章标题：三次握手 -->
+                    <p class="meta">2026-12-08 · 分类：计算机网络</p> <!-- 第四篇文章的日期和分类 -->
+                    <p>TCP 三次握手：客户端发 <strong>SYN</strong>，服务器回 <strong>SYN+ACK</strong>，客户端再回 <strong>ACK</strong>。SYN 占一个序号，纯 ACK 不占序号。</p> <!-- 正文：TCP 三次握手的三次报文和序号规则 -->
+                </article> <!-- 第四篇文章结束 -->
+
+                <p class="back-link"><a href="index.html">← 返回首页</a></p> <!-- 返回首页的链接 -->
+            </main> <!-- 左侧主内容区结束 -->
+
+
+
+            <aside class="sidebar">
+                <div class="widget"> <!-- 侧栏小模块：文章目录 -->
+                    <h3>文章目录</h3> <!-- 文章目录模块的标题 -->
+                    <ul> <!-- 文章目录列表，用锚点跳到对应文章 -->
+                        <li><a href="#post1">高数：导数公式</a></li> <!-- 目录第一项：跳到 post1 高数笔记 -->
+                        <li><a href="#post2">C 语言：数组求和</a></li> <!-- 目录第二项：跳到 post2 C 语言笔记 -->
+                        <li><a href="#post3">数据结构：单链表</a></li> <!-- 目录第三项：跳到 post3 数据结构笔记 -->
+                        <li><a href="#post4">计算机网络：三次握手</a></li> <!-- 目录第四项：跳到 post4 计算机网络笔记 -->
+                    </ul> <!-- 文章目录列表结束 -->
+                </div> <!-- 文章目录模块结束 -->
+
+                <div class="widget"> <!-- 侧栏小模块：说明 -->
+                    <h3>说明</h3> <!-- 说明模块的标题 -->
+                    <p>这些是我上完课顺手记下来的小总结，有些理解可能还不够准确，后面会继续改。</p> <!-- 说明文字：笔记只是课堂随手记的，可能不完全准确 -->
+                </div> <!-- 说明模块结束 -->
+            </aside> <!-- 右侧边栏结束 -->
+        </div> <!-- 主体版心结束 -->
+    </div> <!-- 主体外层结束 -->
+
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 徐洋洋的个人主页</p>
+            <p>河南财经政法大学 · 软件工程（专升本）</p>
+        </div>
+    </footer>
+</body>
+</html>

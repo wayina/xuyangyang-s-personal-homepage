@@ -1,0 +1,136 @@
+<!DOCTYPE html> <!-- 声明是HTML5文档 -->
+<html lang="zh-CN"> <!-- 表名是简体中文 -->
+<head> <!-- 规章 -->
+    <meta charset="UTF-8"> <!-- 把字符编码设为 UTF-8，防止中文乱码 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- 让旧版 IE 尽量用最新的内核渲染页面，避免显示错位 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 手机等小屏幕的视口设置：页面宽度等于设备宽度，初始不放大缩小 -->
+    <title>徐洋洋的个人主页 - 首页</title> <!-- 浏览器标签页上显示的标题 -->
+    <link rel="stylesheet" href="css/style.css"> <!-- 引入外部样式表 css/style.css，全站的颜色、字体和布局都写在这个文件里 -->
+</head> 
+
+<body> <!-- 页面主体 -->
+    <!-- 页头 -->
+    <header class="site-header"> <!-- 页头区域：显示网站名字和一句副标题，背景图由 CSS 设置 -->
+        <div class="header-overlay"> <!-- 页头里的半透明遮罩层，让背景图暗一点，白色文字更清楚 -->
+            <div class="container"> <!-- 版心容器，宽度固定并左右居中 -->
+                <h1 class="site-name">徐洋洋的个人主页</h1> <!-- 网站主标题，整个页面一般只写一个 h1 -->
+                <p class="site-desc">记录学习，也收藏喜欢的风景图</p> <!-- 网站副标题，用一句话介绍这个站 -->
+            </div> <!-- 页头文字容器结束 -->
+        </div> <!-- 遮罩层结束 -->
+    </header> <!-- 页头结束 -->
+
+    <!-- 主导航：当前页的链接加 class="current" -->
+    <nav class="main-nav"> <!-- 主导航栏，五个页面都靠它互相跳转 -->
+        <div class="container"> <!-- 导航栏里的版心容器 -->
+            <ul> <!-- 导航列表，CSS 里把 li 改成横向排列 -->
+                <li><a href="index.html" class="current">首页</a></li> <!-- 首页链接；“current”表示当前就在这一页，会变成红底白字 -->
+                <li><a href="about.html">关于我</a></li> <!-- 关于我链接，点击跳到 about.html -->
+                <li class="has-submenu"> <!-- 带二级导航的栏目，鼠标悬停时会展开下面的子菜单 -->
+                    <a href="blog.html">学习笔记</a> <!-- 点击仍然进入学习笔记页面 -->
+                    <ul class="submenu"> <!-- 二级导航列表，默认隐藏，CSS 的 hover 规则控制显示 -->
+                        <li><a href="blog.html#post1">高数：导数公式</a></li> <!-- 跳到第一篇学习笔记 -->
+                        <li><a href="blog.html#post2">C 语言：数组求和</a></li> <!-- 跳到第二篇学习笔记 -->
+                        <li><a href="blog.html#post3">数据结构：单链表</a></li> <!-- 跳到第三篇学习笔记 -->
+                        <li><a href="blog.html#post4">计算机网络：三次握手</a></li> <!-- 跳到第四篇学习笔记 -->
+                    </ul>
+                </li>
+                <li><a href="album.html">我的相册</a></li> <!-- 我的相册链接，点击跳到 album.html -->
+                <li><a href="join.html">联系我</a></li> <!-- 联系我链接，点击跳到 join.html -->
+            </ul> <!-- 导航列表结束 -->
+        </div> <!-- 导航栏容器结束 -->
+    </nav> <!-- 主导航结束 -->
+
+
+
+
+
+    <!-- 主体：main 在左边，aside 在右边，CSS 里用 float 排成两列 -->
+    <div class="main-wrap"> <!-- 主体外层容器，CSS 里用浮动让左边 main 和右边 aside 并排成两列 -->
+        <div class="container"> <!-- 主体部分的版心，控制左右两栏加起来的总宽度 -->
+            <main class="content"> <!-- 左侧主内容区，宽一些，放首页欢迎语和栏目卡片 -->
+
+                <section class="welcome"> <!-- 欢迎区：一段简短的自我介绍 -->
+                    <h2>我是徐洋洋</h2> <!-- 欢迎区的小标题 -->
+                    <p>我是河南财经政法大学软件工程专业（专升本）的学生。</p> <!-- 介绍自己的学校和专业 -->
+                    <p>这个网站是我用 <strong>HTML 和 CSS</strong> 做的个人主页。</p> <!-- 说明这个网站是用 HTML 和 CSS 做的 -->
+                </section> <!-- 欢迎区结束 -->
+
+
+                <section class="panel"> <!-- 网站栏目面板，白底，里面放四个栏目入口 -->
+                    <h2 class="panel-title">网站栏目</h2> <!-- 面板标题，左边那条红色竖线是 CSS 的 border-left -->
+                    <div class="card-list"> <!-- 四个卡片的容器，CSS 里按两列两行排列 -->
+
+                        <a class="card" href="about.html"> <!-- 关于我卡片，整张卡片都能点，跳到 about.html -->
+                            <img src="images/home1.jpg" alt="白发动漫男生头像" width="360" height="160"> <!-- 关于我卡片配图；alt 是图片说明，宽高属性先占位，防止页面跳动 -->
+                            <div class="card-text"> <!-- 关于我卡片的文字区 -->
+                                <h3>关于我</h3> <!-- 关于我卡片的标题 -->
+                                <p>我的基本信息、专业方向和技能清单。</p> <!-- 卡片的一行简介 -->
+                            </div> <!-- 关于我卡片的文字区结束 -->
+                        </a> <!-- 关于我卡片结束 -->
+
+                        <a class="card card-right" href="blog.html"> <!-- 学习笔记卡片；card-right 让它排到右列，点一下跳到 blog.html -->
+                            <img src="images/home2.jpg" alt="高数、C语言、数据结构、计算机网络笔记拼图" width="360" height="160"> <!-- 学习笔记卡片配图：四门课的笔记拼图 -->
+                            <div class="card-text"> <!-- 学习笔记卡片的文字区 -->
+                                <h3>学习笔记</h3> <!-- 学习笔记卡片的标题 -->
+                                <p>高数、C 语言、数据结构、计算机网络的笔记。</p> <!-- 卡片简介，列出笔记的四门课 -->
+                            </div> <!-- 学习笔记卡片文字区结束 -->
+                        </a> <!-- 学习笔记卡片结束 -->
+
+                        <a class="card" href="album.html"> <!-- 我的相册卡片，点击跳到 album.html -->
+                            <img src="images/home3.jpg" alt="风景照片拼贴画" width="360" height="160"> <!-- 相册卡片配图：雪山、海鸥、夕阳、白马等风景照片的拼贴 -->
+                            <div class="card-text"> <!-- 相册卡片的文字区 -->
+                                <h3>我的相册</h3> <!-- 我的相册卡片的标题 -->
+                                <p>风景照拼贴，还有一段小视频和音乐。</p> <!-- 卡片简介，说明相册里有拼图、视频和音乐 -->
+                            </div> <!-- 相册卡片文字区结束 -->
+                        </a> <!-- 相册卡片结束 -->
+
+                        <a class="card card-right" href="join.html"> <!-- 联系我卡片；card-right 让它排到右列，点击跳到 join.html -->
+                            <img src="images/home4.jpg" alt="白发男生“联系我，有问题？随时沟通”配图" width="360" height="160"> <!-- 联系我卡片配图，图里有“联系我”和一句提示 -->
+                            <div class="card-text"> <!-- 联系我卡片的文字区 -->
+                                <h3>联系我</h3> <!-- 联系我卡片的标题 -->
+                                <p>留下你的名字、邮箱和留言，和我交流。</p> <!-- 卡片简介，说明可以在这里留言 -->
+                            </div> <!-- 联系我卡片文字区结束 -->
+                        </a> <!-- 联系我卡片结束 -->
+
+
+                    </div> <!-- 四个卡片的容器结束 -->
+                </section> <!-- 网站栏目面板结束 -->
+            </main> <!-- 左侧主内容区结束 -->
+
+
+
+            <aside class="sidebar"> <!-- 右侧边栏，宽 300px，放快捷入口和标签 -->
+                <div class="widget"> <!-- 侧栏小模块：快捷入口 -->
+                    <h3>快捷入口</h3> <!-- 快捷入口模块的标题 -->
+                    <ul> <!-- 快捷入口的列表 -->
+                        <li><a href="about.html">了解一下我</a></li> <!-- 快捷入口：跳到关于我页面 -->
+                        <li><a href="blog.html">看看我的学习笔记</a></li> <!-- 快捷入口：跳到学习笔记页面 -->
+                        <li><a href="album.html">逛逛我的相册</a></li> <!-- 快捷入口：跳到我的相册页面 -->
+                        <li><a href="join.html">给我留言</a></li> <!-- 快捷入口：跳到联系我页面 -->
+                    </ul> <!-- 快捷入口列表结束 -->
+                </div> <!-- 快捷入口模块结束 -->
+
+                <div class="widget"> <!-- 侧栏小模块：我的标签 -->
+                    <h3>我的标签</h3> <!-- 我的标签模块的标题 -->
+                    <span class="tag">HTML</span> <!-- 标签文字 HTML，样式由 .tag 控制 -->
+                    <span class="tag">CSS</span> <!-- 标签文字 CSS -->
+                    <span class="tag">软件工程</span> <!-- 标签文字 软件工程 -->
+                    <span class="tag">学习笔记</span> <!-- 标签文字 学习笔记 -->
+                    <span class="tag">风景照</span> <!-- 标签文字 风景照 -->
+                </div> <!-- 我的标签模块结束 -->
+
+            </aside> <!-- 右侧边栏结束 -->
+        </div> <!-- 主体版心容器结束 -->
+    </div> <!-- 主体外层容器结束 -->
+
+
+    
+    <!-- 页脚 -->
+    <footer class="site-footer"> <!-- 页脚区域，显示版权和学校信息 -->
+        <div class="container"> <!-- 页脚里的版心容器 -->
+            <p>© 2026 徐洋洋的个人主页</p> <!-- 版权那一行 -->
+            <p>河南财经政法大学 · 软件工程（专升本）</p> <!-- 学校专业那一行 -->
+        </div> <!-- 页脚版心容器结束 -->
+    </footer> <!-- 页脚结束 -->
+</body> <!-- body 主体结束 -->
+</html> <!-- 整个 HTML 文档结束 -->

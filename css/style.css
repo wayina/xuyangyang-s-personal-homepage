@@ -1,0 +1,599 @@
+/* 徐洋洋个人主页样式
+   主色 #1F6FB2，浅背景 #F3F7FF，强调色 #E74C3C
+   全站共用这一个 CSS 文件，公共样式都写在这里 */
+
+/* 一、基础设置 */
+/* 通配选择器：所有元素都用 border-box，宽度包含 padding 和 border，布局更好算 */
+* {
+    box-sizing: border-box;  /* 统一盒模型：width 包含 padding 和 border */
+}
+/* html 占满浏览器窗口高度，后面页脚贴到底部会用到 */
+html {
+    height: 100%;  /* html 高度占满浏览器窗口 */
+}
+/* body 全站公共样式：相对定位、最小高度、去掉默认外边距，底部留 110px 给页脚 */
+body {
+    position: relative;  /* body 相对定位，给绝对定位页脚做参照 */
+    min-height: 100%;  /* 至少和窗口一样高，内容少也能把页脚撑到底 */
+    margin: 0;  /* 去掉 body 默认外边距 */
+    padding: 0 0 110px;  /* 上左右内边距 0，底部留 110px 放页脚 */
+    font-family: "Microsoft YaHei", Arial, sans-serif;  /* 默认字体：微软雅黑，没有就用 Arial 或无衬线字体 */
+    font-size: 16px;  /* 全站默认字号 16px */
+    line-height: 1.7;  /* 默认行高是字号的 1.7 倍 */
+    color: #333333;  /* 默认文字颜色深灰 */
+    background-color: #F3F7FF;  /* 页面背景浅蓝白 */
+}
+/* 全站链接默认蓝色、不要下划线 */
+a {
+    color: #1F6FB2;  /* 链接默认蓝色 */
+    text-decoration: none;  /* 链接不要下划线 */
+}
+/* 鼠标移到链接上时变成红色 */
+a:hover {
+    color: #E74C3C;  /* 鼠标悬停时链接变红 */
+}
+/* 去掉图片在旧浏览器里默认出现的蓝色边框 */
+img {
+    border: 0;  /* 去掉图片默认边框 */
+}
+
+
+/* 全站版心：宽 1100px，左右 auto 自动居中；页头、导航、主体、页脚都用它133 */
+.container {
+    width: 1100px;  /* 版心固定宽 1100px */
+    margin: 0 auto;      /* 左右 auto，让版心在页面中间 */
+}
+
+/* 二、页头 */
+/* 页头：高 250px，用 hero.jpg 做背景图，居中铺满不留白 */
+.site-header {
+    height: 250px;  /* 页头高度 250px */
+    background-image: url("../images/hero.jpg");  /* 加载 hero.jpg 作为页头背景图 */
+    background-repeat: no-repeat;  /* 背景图不重复平铺 */
+    background-position: center center;  /* 背景图在页头里水平垂直居中 */
+    background-size: cover;  /* 背景图等比缩放铺满页头，多出的部分裁掉 */
+}
+/* 页头遮罩：半透明蓝色盖在背景图上，白色文字更清楚 */
+.header-overlay {
+    height: 250px;  /* 蓝色遮罩层和页头一样高 */
+    background-color: rgba(31, 111, 178, 0.6);  /* 半透明蓝色遮罩，不透明度 60% */
+}
+/* 页头大标题：白色 42px，字间距 2px，上边距 70px */
+.site-name {
+    margin: 0;  /* 页头大标题外边距清零 */
+    padding-top: 70px;  /* 大标题顶部留 70px */
+    font-size: 42px;  /* 大标题字号 42px */
+    letter-spacing: 2px;  /* 标题字间距 2px */
+    color: #ffffff;  /* 标题文字白色 */
+}
+/* 页头副标题：18px 浅白色，和主标题隔开 10px */
+.site-desc {
+    margin: 10px 0 0;  /* 副标题上边距 10px，其余方向 0 */
+    font-size: 18px;  /* 副标题字号 18px */
+    color: #F3F7FF;  /* 副标题接近白色 */
+}
+
+/* 三、主导航 */
+/* 主导航：整条深蓝色背景 */
+.main-nav {
+    background-color: #1F6FB2;  /* 导航栏整条蓝色背景 */
+}
+/* 导航列表：去掉默认圆点和边距；不设 overflow:hidden，免得裁掉下拉菜单 */
+.main-nav ul {
+    margin: 0;  /* 去掉导航列表默认外边距 */
+    padding: 0;  /* 去掉导航列表默认内边距 */
+    list-style: none;  /* 去掉列表前面的圆点 */
+}
+/* 一级导航的 ul 用伪元素清除浮动：浮动 li 不会导致父级高度塌陷 */
+.main-nav .container > ul::after {
+    content: "";  /* 生成一个空的伪元素 */
+    display: block;  /* 块级显示，才能清除浮动 */
+    clear: both;  /* 左右都不允许浮动，撑开父级 ul 的高度 */
+}
+/* 每个导航项左浮动，横向排成一行 */
+.main-nav li {
+    float: left;         /* li 浮动后横向排成一行 */
+}
+/* 导航链接：块级显示，固定 110×50，文字水平居中、行高等于高度 */
+.main-nav a {
+    display: block;  /* 导航链接变成块级元素，才能设置宽高 */
+    width: 110px;  /* 每个导航项宽 110px */
+    height: 50px;  /* 每个导航项高 50px */
+    line-height: 50px;  /* 行高等于高度，文字垂直居中 */
+    text-align: center;  /* 文字水平居中 */
+    color: #ffffff;  /* 导航文字白色 */
+}
+/* 鼠标悬停或当前页时，导航项变成红底白字 */
+.main-nav a:hover,
+.main-nav a.current {
+    background-color: #E74C3C;  /* 悬停或当前页时导航项变红底 */
+    color: #ffffff;  /* 红底上的文字保持白色 */
+}
+/* 带二级菜单的导航项：相对定位，作为下拉子菜单的定位参照 */
+.main-nav li.has-submenu {
+    position: relative;  /* 子菜单绝对定位时，以这个 li 为基准 */
+}
+/* 给“学习笔记”右侧加一个小三角，提示这里还有下拉内容 */
+.main-nav li.has-submenu > a::after {
+    content: " ▾";  /* 小三角符号 */
+    font-size: 12px;  /* 比导航文字小一点 */
+}
+/* 二级导航：默认隐藏，绝对定位到一级导航的正下方 */
+.main-nav .submenu {
+    display: none;  /* 默认不显示，鼠标悬停时才展开 */
+    position: absolute;  /* 绝对定位，不占一级导航的排版空间 */
+    top: 50px;  /* 紧贴一级导航下沿（一级导航高 50px） */
+    left: 0;  /* 与“学习笔记”左对齐 */
+    width: 200px;  /* 子菜单宽度 200px，能放下最长的一项 */
+    z-index: 30;  /* 盖在下方页面内容上面 */
+    margin: 0;  /* 去掉 ul 默认外边距 */
+    padding: 0;  /* 去掉 ul 默认内边距 */
+    list-style: none;  /* 去掉 li 默认圆点 */
+    background-color: #1F6FB2;  /* 与导航栏相同的蓝色背景 */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);  /* 稍微加一点阴影，区分下拉区 */
+}
+/* 二级导航的每一项：取消一级导航的浮动，按行竖向排列 */
+.main-nav .submenu li {
+    float: none;  /* 不浮动，子菜单项一行一个 */
+}
+/* 二级导航链接：左对齐，高度比一级菜单小一点 */
+.main-nav .submenu a {
+    width: 200px;  /* 与子菜单容器一样宽 */
+    height: 42px;  /* 每一项高 42px */
+    line-height: 42px;  /* 行高等于高度，文字垂直居中 */
+    padding-left: 18px;  /* 文字左侧留一点空隙 */
+    text-align: left;  /* 改成左对齐，比居中更像列表 */
+    font-size: 14px;  /* 二级菜单字号略小 */
+    box-sizing: border-box;  /* padding 算在宽度里，不会撑宽 */
+    border-top: 1px solid rgba(255, 255, 255, 0.12);  /* 项与项之间加一条很浅的分隔线 */
+    white-space: nowrap;  /* 中文标题不换行 */
+}
+/* 鼠标移到“学习笔记”或键盘焦点进入时，展开二级导航 */
+.main-nav .has-submenu:hover > .submenu,
+.main-nav .has-submenu:focus-within > .submenu {
+    display: block;  /* 由隐藏变成显示 */
+}
+
+/* 四、面包屑：二级页面的当前位置 */
+/* 面包屑条：浅色背景，底部一条分隔线 */
+.breadcrumb {
+    background-color: #F3F7FF;  /* 面包屑条底色浅蓝白 */
+    border-bottom: 1px solid #D7E3EF;  /* 面包屑底部一条浅色分隔线 */
+}
+/* 面包屑内容：高 40px，行高 40px，14px 灰字 */
+.breadcrumb .container {
+    height: 40px;  /* 面包屑容器高 40px */
+    line-height: 40px;  /* 行高 40px，文字垂直居中 */
+    font-size: 14px;  /* 面包屑字号 14px */
+    color: #666666;  /* 面包屑文字灰色 */
+}
+
+/* 五、主体两列
+   左栏 760px、右栏 300px，加起来小于 1100px
+   父级加 overflow:hidden 清浮动，防止页脚跑上来 */
+/* 主体两列的外层：上下留白，overflow:hidden 清浮动，防止页脚跑上来 */
+.main-wrap {
+    padding: 25px 0 40px;  /* 主体外层上内边距 25px、下内边距 40px */
+    overflow: hidden;  /* 形成 BFC 清浮动，把左右两栏包住 */
+    min-height: 380px;  /* 主体最小高度 380px，内容少也不塌 */
+}
+/* 左侧主内容区：左浮动，宽 760px */
+.content {
+    float: left;  /* 左侧主内容区左浮动 */
+    width: 760px;  /* 左侧主内容区宽 760px */
+}
+/* 右侧边栏：右浮动，宽 300px */
+.sidebar {
+    float: right;  /* 右侧边栏右浮动 */
+    width: 300px;  /* 右侧边栏宽 300px */
+}
+
+/* 六、内容面板和标题 */
+/* 白底内容面板：内边距、浅色边框、圆角；overflow 清掉内部浮动 */
+.panel {
+    margin-bottom: 20px;  /* 面板下方间距 20px */
+    padding: 20px 25px;  /* 面板内边距上下 20px、左右 25px */
+    background-color: #ffffff;  /* 面板白色背景 */
+    border: 1px solid #D7E3EF;  /* 面板 1px 浅蓝灰边框 */
+    border-radius: 6px;  /* 面板圆角 6px */
+    overflow: hidden;  /* 清掉面板内部浮动，让面板包住内容 */
+}
+/* 面板标题：左边 4px 红色竖线做强调 */
+.panel-title {
+    margin: 0 0 15px;  /* 面板标题下边距 15px */
+    padding-left: 10px;  /* 标题左边留 10px，给竖线让位置 */
+    font-size: 20px;  /* 面板标题字号 20px */
+    color: #1F6FB2;  /* 面板标题蓝色 */
+    border-left: 4px solid #E74C3C;  /* 左边 4px 红色竖线做强调 */
+}
+/* 面板里的段落上下留 8px */
+.panel p {
+    margin: 8px 0;  /* 面板里段落上下各留 8px */
+}
+
+/* 七、首页欢迎区和栏目卡片 */
+/* 首页欢迎区：白底圆角卡片，和下面的栏目面板隔开 */
+.welcome {
+    margin-bottom: 20px;  /* 欢迎卡片下方间距 20px */
+    padding: 25px;  /* 欢迎卡片四周内边距 25px */
+    background-color: #ffffff;  /* 欢迎卡片白色背景 */
+    border: 1px solid #D7E3EF;  /* 欢迎卡片 1px 浅色边框 */
+    border-radius: 6px;  /* 欢迎卡片圆角 6px */
+}
+/* 首页欢迎区标题：24px 蓝色 */
+.welcome h2 {
+    margin: 0 0 10px;  /* 欢迎区标题下边距 10px */
+    font-size: 24px;  /* 欢迎区标题字号 24px */
+    color: #1F6FB2;  /* 欢迎区标题蓝色 */
+}
+/* 首页欢迎区段落间距 */
+.welcome p {
+    margin: 8px 0;  /* 欢迎区段落上下各留 8px */
+}
+/* 四个栏目卡片的列表，overflow 清浮动 */
+.card-list {
+    overflow: hidden;  /* 清掉 li 浮动，让卡片列表有高度 */
+}
+/* 栏目卡片：左浮动，宽 48%，右边空 4%，两张正好一行 */
+.card {
+    display: block;  /* 整张卡片做成块级链接，整块都能点击 */
+    float: left;         /* 一行放两张：48% + 4% 间隔 + 48% = 100% */
+    width: 48%;  /* 每张卡片宽 48% */
+    margin: 0 4% 20px 0;  /* 右外边距 4%、下外边距 20px，用来做列间距和行距 */
+    background-color: #F3F7FF;  /* 卡片浅蓝白背景 */
+    border: 1px solid #D7E3EF;  /* 卡片 1px 浅色边框 */
+    border-radius: 6px;  /* 卡片圆角 6px */
+    overflow: hidden;  /* 隐藏超出卡片的部分，图片圆角也能被裁出来 */
+    color: #333333;  /* 卡片文字深灰，避免继承链接的蓝色 */
+}
+/* 每行第二张卡片右边不留间距，避免换行 */
+.card-right {
+    margin-right: 0;  /* 每行第二张卡片右边不留间距 */
+}
+/* 鼠标移到卡片上时加一层浅蓝色阴影 */
+.card:hover {
+    box-shadow: 0 2px 8px rgba(31, 111, 178, 0.35);  /* 鼠标悬停时加浅蓝色阴影 */
+}
+/* 卡片配图：块级铺满宽度，高 200px，居中偏上裁切，不拉伸变形 */
+.card img {
+    display: block;  /* 图片设为块级，去掉基线空隙 */
+    width: 100%;  /* 图片铺满卡片宽度 */
+    height: 200px;  /* 卡片图片区固定高 200px */
+    /* cover：按原比例把框铺满，多出来的边裁掉，图片不会变形 */
+    object-fit: cover;  /* object-fit:cover 按比例裁切铺满，图片不变形 */
+    object-position: center 40%;  /* 裁切位置取中心偏上 40%，尽量保住人物头部 */
+}
+/* 卡片文字区内边距 */
+.card-text {
+    padding: 12px 15px;  /* 卡片文字区内边距上下 12px、左右 15px */
+}
+/* 卡片标题：18px 蓝色 */
+.card-text h3 {
+    margin: 0 0 6px;  /* 卡片标题下边距 6px */
+    font-size: 18px;  /* 卡片标题字号 18px */
+    color: #1F6FB2;  /* 卡片标题蓝色 */
+}
+/* 卡片简介：14px 灰色 */
+.card-text p {
+    margin: 0;  /* 卡片简介的上下外边距清零 */
+    font-size: 14px;  /* 卡片简介字号 14px */
+    color: #666666;  /* 卡片简介灰色 */
+}
+
+/* 八、侧边栏小模块 */
+/* 侧栏小模块：白底圆角卡片 */
+.widget {
+    margin-bottom: 20px;  /* 侧栏小模块下方间距 20px */
+    padding: 15px 20px;  /* 小模块内边距上下 15px、左右 20px */
+    background-color: #ffffff;  /* 小模块白色背景 */
+    border: 1px solid #D7E3EF;  /* 小模块 1px 浅色边框 */
+    border-radius: 6px;  /* 小模块圆角 6px */
+}
+/* 侧栏标题：蓝色，下边框当分隔线 */
+.widget h3 {
+    margin: 0 0 10px;  /* 侧栏小标题下边距 10px */
+    padding-bottom: 8px;  /* 标题下内边距 8px，和分隔线隔开 */
+    font-size: 16px;  /* 侧栏小标题字号 16px */
+    color: #1F6FB2;  /* 侧栏小标题蓝色 */
+    border-bottom: 1px solid #D7E3EF;  /* 标题底部一条浅色分隔线 */
+}
+/* 侧栏列表去掉圆点和默认边距 */
+.widget ul {
+    margin: 0;  /* 去掉侧栏列表默认外边距 */
+    padding: 0;  /* 去掉侧栏列表默认内边距 */
+    list-style: none;  /* 去掉侧栏列表圆点 */
+}
+/* 侧栏每一项下面用虚线隔开 */
+.widget li {
+    padding: 5px 0;  /* 侧栏每一项上下内边距 5px */
+    font-size: 14px;  /* 侧栏列表文字字号 14px */
+    border-bottom: 1px dashed #D7E3EF;  /* 每项底部一条浅色虚线 */
+}
+/* 最后一项不要下边框 */
+.widget li:last-child {
+    border-bottom: none;  /* 最后一项去掉底部虚线 */
+}
+/* 标签：行内块圆角胶囊，蓝字浅蓝底 */
+.tag {
+    display: inline-block;  /* 标签设为行内块，宽高和间距才生效 */
+    margin: 0 6px 8px 0;  /* 标签右外边距 6px、下外边距 8px */
+    padding: 2px 12px;  /* 标签内边距上下 2px、左右 12px */
+    font-size: 13px;  /* 标签字号 13px */
+    color: #1F6FB2;  /* 标签文字蓝色 */
+    background-color: #F3F7FF;  /* 标签浅蓝白底 */
+    border: 1px solid #D7E3EF;  /* 标签 1px 浅色边框 */
+    border-radius: 12px;  /* 圆角 12px，做成胶囊形 */
+}
+
+/* 九、表格
+   边框用 CSS 写，HTML 里不再用 border="1" 这种属性 */
+/* 技能表格：宽 100%，border-collapse 把单元格边框合并成一条线 */
+.data-table {
+    width: 100%;  /* 表格宽度占满父级 */
+    border-collapse: collapse;  /* 合并相邻边框，避免双线 */
+    font-size: 14px;  /* 表格字号 14px */
+}
+/* 表格标题：左对齐、灰色加粗 */
+.data-table caption {
+    padding-bottom: 8px;  /* 表格标题下方留 8px */
+    text-align: left;  /* 表格标题左对齐 */
+    font-weight: bold;  /* 表格标题加粗 */
+    color: #666666;  /* 表格标题灰色 */
+}
+/* 表头和普通单元格：内边距、左对齐、浅色细边框 */
+.data-table th,
+.data-table td {
+    padding: 8px 10px;  /* 单元格内边距上下 8px、左右 10px */
+    text-align: left;  /* 单元格文字左对齐 */
+    border: 1px solid #D7E3EF;  /* 每个单元格 1px 浅蓝灰边框，表格线的来源 */
+}
+/* 表头单元格：蓝底白字 */
+.data-table th {
+    color: #ffffff;  /* 表头文字白色 */
+    background-color: #1F6FB2;  /* 表头背景蓝色 */
+}
+/* 偶数行数据换浅蓝底，隔行变色看得更清楚 */
+.data-table tr:nth-child(even) td {
+    background-color: #F3F7FF;  /* 偶数行数据用浅蓝底，隔行变色 */
+}
+
+/* 十、关于我页面 */
+/* 关于我页面的简介区：overflow 清浮动，让文字绕着头像排 */
+.profile {
+    overflow: hidden;  /* 清浮动，让头像被简介区包住 */
+}
+/* 个人头像：右浮动，200×200 圆形裁切，margin 和浅色边框 */
+.profile img {
+    float: right;  /* 头像右浮动，文字绕到左边 */
+    width: 200px;  /* 头像宽 200px */
+    height: 200px;  /* 头像高 200px */
+    margin: 0 0 10px 20px;  /* 头像右 0、下 10px、左 20px 留间距 */
+    border: 4px solid #F3F7FF;  /* 头像外圈 4px 浅色边框 */
+    border-radius: 50%;  /* 圆角设成 50%，头像变圆形 */
+    object-fit: cover;  /* 圆形裁切时等比铺满，不变形 */
+}
+/* 侧栏基本信息列表：去掉圆点和边距 */
+.info-list {
+    margin: 0;  /* 去掉基本信息列表默认外边距 */
+    padding: 0;  /* 去掉基本信息列表默认内边距 */
+    list-style: none;  /* 去掉基本信息列表圆点 */
+}
+/* 基本信息每一项：上下留白、虚线下边框 */
+.info-list li {
+    padding: 6px 0;  /* 每条信息上下内边距 6px */
+    border-bottom: 1px dashed #D7E3EF;  /* 每条信息底部一条浅色虚线 */
+}
+/* 每个字段名：固定宽 70px，灰色 */
+.info-list span {
+    display: inline-block;  /* 字段名设为行内块，才能设固定宽度 */
+    width: 70px;  /* 字段名固定宽 70px，后面的值能对齐 */
+    color: #666666;  /* 字段名灰色 */
+}
+
+/* 十一、学习笔记页面 */
+/* 学习笔记每篇文章的外层卡片：白底圆角，overflow 清浮动 */
+.post {
+    margin-bottom: 20px;  /* 文章卡片下方间距 20px */
+    padding: 20px 25px;  /* 文章卡片内边距上下 20px、左右 25px */
+    background-color: #ffffff;  /* 文章卡片白色背景 */
+    border: 1px solid #D7E3EF;  /* 文章卡片 1px 浅色边框 */
+    border-radius: 6px;  /* 文章卡片圆角 6px */
+    overflow: hidden;  /* 清掉缩略图浮动，让文章卡片包住它 */
+}
+/* 文章缩略图：左浮动，200×120，圆角、居中偏上裁切 */
+.post img {
+    float: left;  /* 缩略图左浮动，正文绕到右边 */
+    width: 200px;  /* 缩略图宽 200px */
+    height: 120px;  /* 缩略图高 120px */
+    margin: 0 20px 10px 0;  /* 缩略图右 20px、下 10px 留间距 */
+    border-radius: 4px;  /* 缩略图圆角 4px */
+    object-fit: cover;  /* 缩略图 object-fit:cover 等比裁切不变形 */
+    object-position: center 45%;  /* 缩略图裁切位置取中心偏上 45% */
+}
+/* 文章标题：20px 蓝色 */
+.post h2 {
+    margin: 0 0 8px;  /* 文章标题下边距 8px */
+    font-size: 20px;  /* 文章标题字号 20px */
+    color: #1F6FB2;  /* 文章标题蓝色 */
+}
+/* 文章日期和分类：13px 灰色 */
+.post .meta {
+    margin: 0 0 8px;  /* 日期分类下边距 8px */
+    font-size: 13px;  /* 日期分类字号 13px */
+    color: #666666;  /* 日期分类灰色 */
+}
+/* 文章正文段落间距 */
+.post p {
+    margin: 6px 0;  /* 文章段落上下各留 6px */
+}
+/* 阅读更多链接的字号 */
+.read-more {
+    font-size: 14px;  /* 阅读更多链接字号 14px */
+}
+
+/* 十二、相册与音视频 */
+/* 相册画廊列表：去掉默认样式，overflow 清掉 li 浮动 */
+.gallery {
+    margin: 0;  /* 去掉相册列表外边距 */
+    padding: 0;  /* 去掉相册列表内边距 */
+    list-style: none;  /* 去掉相册列表圆点 */
+    overflow: hidden;  /* 清掉 li 浮动，让相册列表有高度 */
+}
+/* 每张图一个 li：固定 226×150，左浮动，隐藏溢出，相对定位给标题定位参照 */
+.gallery li {
+    float: left;  /* 每张相册图左浮动排成一行 */
+    width: 226px;  /* 单张相册图宽 226px */
+    height: 150px;  /* 单张相册图高 150px */
+    margin: 0 8px 12px 0;  /* 相册图右 8px、下 12px 留间距 */
+    overflow: hidden;  /* 超出 226×150 的部分藏起来 */
+    border: 1px solid #D7E3EF;  /* 相册图 1px 浅色边框 */
+    border-radius: 4px;  /* 相册图圆角 4px */
+    position: relative;  /* 给图片上的文字浮层做定位参照 */
+    background-color: #F3F7FF;  /* 图片没加载出来时显示的浅色底 */
+}
+/* 相册图片：块级铺满宽高，object-fit 等比裁切不拉伸，transform 加 0.35s 过渡 */
+.gallery img {
+    display: block;  /* 图片设为块级，去掉底部基线空隙 */
+    width: 100%;  /* 图片宽度铺满 li */
+    height: 100%;  /* 图片高度铺满 li */
+    object-fit: cover;   /* 等比铺满 226×150 的框，不拉伸 */
+    transition: transform 0.35s;  /* transform 变化用 0.35 秒平滑过渡 */
+}
+/* 鼠标移到 li 上时图片放大到 1.08 倍 */
+.gallery li:hover img {
+    transform: scale(1.08);  /* 鼠标悬停时图片放大到 1.08 倍 */
+}
+/* 图片标题条：绝对定位贴底，半透明黑底白字，默认透明 */
+.gallery .cap {
+    position: absolute;  /* 标题条绝对定位，相对 li 来定位 */
+    left: 0;  /* 标题条左边贴齐 */
+    right: 0;  /* 标题条右边贴齐 */
+    bottom: 0;  /* 标题条贴住底部 */
+    padding: 6px 10px;  /* 标题条内边距上下 6px、左右 10px */
+    font-size: 13px;  /* 标题条字号 13px */
+    color: #ffffff;  /* 标题条文字白色 */
+    background-color: rgba(0, 0, 0, 0.55);  /* 标题条半透明黑底，不透明度 55% */
+    opacity: 0;  /* 默认透明度 0，也就是不显示 */
+    transition: opacity 0.3s;  /* 透明度变化用 0.3 秒过渡 */
+}
+/* 鼠标悬停时标题条 opacity 变成 1，显示出来 */
+.gallery li:hover .cap {
+    opacity: 1;  /* 鼠标悬停时透明度变 1，标题条出现 */
+}
+/* 视频音乐容器：顶部留 10px 外边距 */
+.media-box {
+    margin-top: 10px;  /* 视频音乐区上方留 10px */
+}
+/* 视频、音乐的说明文字 */
+.media-title {
+    margin: 12px 0 6px;  /* 说明文字上边距 12px、下边距 6px */
+    font-size: 15px;  /* 说明文字字号 15px */
+    color: #666666;  /* 说明文字灰色 */
+}
+/* 视频播放器：块级，宽 660px，最大不超过父级，底部留间隔 */
+.media-box video {
+    display: block;  /* video 设为块级，单独占一行 */
+    width: 660px;  /* 视频播放器宽 660px */
+    max-width: 100%;  /* 最大宽不超过父级，窄屏不溢出 */
+    margin-bottom: 10px;  /* 视频下方留 10px */
+}
+/* 音频播放器：宽度占满容器 */
+.media-box audio {
+    width: 100%;  /* 音频宽度占满容器 */
+}
+
+/* 十三、联系页和表单
+   label 左浮动定宽，输入框统一右对齐 */
+/* 表单每一行：底部留间距，overflow 清掉 label 的浮动 */
+.form-item {
+    margin-bottom: 15px;  /* 每个表单项下方间距 15px */
+    overflow: hidden;  /* 清掉 label 的浮动，让每一行包住 label 和输入框 */
+}
+/* 表单标签：左浮动，固定 80px 宽，行高 34px 和输入框对齐 */
+.form-item label {
+    float: left;  /* 表单标签左浮动 */
+    width: 80px;  /* 表单标签固定宽 80px */
+    line-height: 34px;  /* 行高 34px，和输入框高度对齐 */
+}
+/* 单行文本输入框：宽 420px、高 34px，内边距、边框、圆角 */
+.text-input {
+    width: 420px;  /* 单行输入框宽 420px */
+    height: 34px;  /* 单行输入框高 34px */
+    padding: 0 10px;  /* 单行输入框左右内边距 10px，上下 0 */
+    font-size: 14px;  /* 输入文字字号 14px */
+    border: 1px solid #D7E3EF;  /* 输入框 1px 浅色边框 */
+    border-radius: 4px;  /* 输入框圆角 4px */
+}
+/* 下拉选择框：和单行输入框一样的尺寸，白底 */
+.select-input {
+    width: 420px;  /* 下拉框宽 420px */
+    height: 34px;  /* 下拉框高 34px */
+    font-size: 14px;  /* 下拉框文字字号 14px */
+    border: 1px solid #D7E3EF;  /* 下拉框 1px 浅色边框 */
+    border-radius: 4px;  /* 下拉框圆角 4px */
+    background-color: #ffffff;  /* 下拉框白色背景 */
+}
+/* 多行留言框：宽 420px、高 100px，单独设内边距和字体 */
+.textarea-input {
+    width: 420px;  /* 留言框宽 420px */
+    height: 100px;  /* 留言框高 100px */
+    padding: 8px 10px;  /* 留言框内边距上下 8px、左右 10px */
+    font-family: "Microsoft YaHei", Arial, sans-serif;  /* 留言框单独设置字体，和全站一致 */
+    font-size: 14px;  /* 留言框字号 14px */
+    border: 1px solid #D7E3EF;  /* 留言框 1px 浅色边框 */
+    border-radius: 4px;  /* 留言框圆角 4px */
+}
+/* 输入框、下拉框、留言框获得焦点时：去掉默认轮廓，边框变蓝并加浅蓝光圈 */
+.text-input:focus,
+.select-input:focus,
+.textarea-input:focus {
+    outline: none;  /* 获得焦点时去掉浏览器默认的外轮廓 */
+    border-color: #1F6FB2;  /* 获得焦点时边框变蓝 */
+    box-shadow: 0 0 0 2px rgba(31, 111, 178, 0.15);  /* 获得焦点时加 2px 浅蓝外光圈，提示当前输入位置 */
+}
+/* 提交按钮：蓝底白字、圆角、手型光标，右边留 15px */
+.btn {
+    margin-right: 15px;  /* 提交按钮右边留 15px，和下一个按钮隔开 */
+    padding: 8px 25px;  /* 按钮内边距上下 8px、左右 25px */
+    font-size: 15px;  /* 按钮文字字号 15px */
+    color: #ffffff;  /* 按钮文字白色 */
+    background-color: #1F6FB2;  /* 按钮背景蓝色 */
+    border: none;  /* 去掉按钮默认边框 */
+    border-radius: 4px;  /* 按钮圆角 4px */
+    cursor: pointer;  /* 鼠标放上去变成手型，提示可以点击 */
+}
+/* 按钮鼠标悬停时变红 */
+.btn:hover {
+    background-color: #E74C3C;  /* 鼠标悬停时按钮背景变红 */
+}
+/* 重置按钮改成灰色背景，和提交按钮区分开 */
+.btn-reset {
+    background-color: #666666;  /* 重置按钮背景改成灰色 */
+}
+
+/* 十四、返回链接和页脚
+   html/body 设高度，body 留出底部 padding，
+   footer 用绝对定位贴到页面最下面 */
+/* 返回首页链接：14px，上方留 15px */
+.back-link {
+    margin-top: 15px;  /* 返回首页链接上方留 15px */
+    font-size: 14px;  /* 返回首页链接字号 14px */
+}
+/* 页脚：绝对定位贴页面底部，通栏蓝底白字居中 */
+.site-footer {
+    clear: both;  /* 清除浮动影响 */
+    position: absolute;  /* 页脚绝对定位，相对 body */
+    left: 0;  /* 页脚左边贴齐 */
+    bottom: 0;  /* 页脚底部贴齐页面底部 */
+    width: 100%;  /* 页脚宽度占满整行 */
+    padding: 20px 0;  /* 页脚上下内边距 20px */
+    text-align: center;  /* 页脚文字居中 */
+    color: #ffffff;  /* 页脚文字白色 */
+    background-color: #1F6FB2;  /* 页脚背景蓝色 */
+}
+/* 页脚两行文字：13px，行高 1.8 */
+.site-footer p {
+    margin: 0;  /* 页脚段落上下外边距清零 */
+    font-size: 13px;  /* 页脚字号 13px */
+    line-height: 1.8;  /* 页脚行高 1.8 倍 */
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- 共用部分说明：文档声明、head 里的基础标签、页头、主导航、两列布局外层和页脚都和首页一样，详细注释见 index.html，不再重复。面包屑的完整说明见 about.html。下面只注释本页不同的内容。 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我 - 徐洋洋的个人主页</title> <!-- 浏览器标签页标题，本页是“联系我” -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-overlay">
+            <div class="container">
+                <h1 class="site-name">徐洋洋的个人主页</h1>
+                <p class="site-desc">记录学习，也收藏喜欢的风景图</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li class="has-submenu">
+                    <a href="blog.html">学习笔记</a>
+                    <ul class="submenu">
+                        <li><a href="blog.html#post1">高数：导数公式</a></li>
+                        <li><a href="blog.html#post2">C 语言：数组求和</a></li>
+                        <li><a href="blog.html#post3">数据结构：单链表</a></li>
+                        <li><a href="blog.html#post4">计算机网络：三次握手</a></li>
+                    </ul>
+                </li>
+                <li><a href="album.html">我的相册</a></li>
+                <li><a href="join.html" class="current">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <nav class="breadcrumb" aria-label="面包屑导航"> <!-- 面包屑导航，结构和关于页一样，这里把最后一项改成“联系我” -->
+        <div class="container"> <!-- 面包屑内容：首页链接大于号当前页 -->
+            <a href="index.html">首页</a> &gt; <span>联系我</span> <!-- 当前页文字“联系我” -->
+        </div> <!-- 面包屑容器结束 -->
+    </nav> <!-- 面包屑结束 -->
+
+
+
+
+    <div class="main-wrap">
+        <div class="container">
+            <main class="content">
+                <section class="panel"> <!-- 第一个面板：联系我说明 -->
+                    <h2 class="panel-title">联系我</h2> <!-- 第一个面板的标题：联系我 -->
+                    <p>如果你对我的网站有建议，或者想一起交流网页制作，欢迎在下面给我留言。姓名、邮箱、手机号和留言内容都是<strong>必填</strong>的，邮箱和手机号要按正常格式填，这样我才能回复你。</p> <!-- 一段说明：欢迎留言，并提醒哪些是必填项；strong 加粗“必填” -->
+                </section> <!-- 联系我说明面板结束 -->
+
+                <section class="panel"> <!-- 第二个面板：留言表单 -->
+                    <h2 class="panel-title">给我留言</h2> <!-- 第二个面板的标题：给我留言 -->
+                    <!-- required 是必填，type="email" 和 pattern 用来检查格式，提示文字写在 placeholder 里 -->
+                    <form action="join.html" method="get"> <!-- 留言表单；action 是提交的地址，method 是 get 方式，目前只是刷新本页 -->
+
+                        <div class="form-item"> <!-- 第一项：姓名的外层容器 -->
+                            <label for="name">姓名</label> <!-- 姓名的标签，for 和输入框的 id 对应，点标签能聚焦到输入框 -->
+                            <input type="text" id="name" name="name" class="text-input" placeholder="请输入你的姓名" required pattern=".{2,20}" title="姓名请输入 2 到 20 个字符"> <!-- 姓名输入框；type 是 text，name 是提交时的字段名，required 必填，pattern 限定 2 到 20 个字符，placeholder 是提示，title 是校验失败时的提示 -->
+                        </div> <!-- 姓名项容器结束 -->
+
+                        <div class="form-item"> <!-- 第二项：邮箱的外层容器 -->
+                            <label for="email">邮箱</label> <!-- 邮箱的标签 -->
+                            <input type="email" id="email" name="email" class="text-input" placeholder="例如：name@example.com" required> <!-- 邮箱输入框；type 是 email，浏览器会自动检查邮箱格式，required 必填 -->
+                        </div> <!-- 邮箱项容器结束 -->
+
+                        <div class="form-item"> <!-- 第三项：手机号的外层容器 -->
+                            <label for="phone">手机号</label> <!-- 手机号的标签 -->
+                            <input type="tel" id="phone" name="phone" class="text-input" placeholder="11 位手机号" required pattern="1[3-9][0-9]{9}" title="请输入 11 位手机号"> <!-- 手机号输入框；type 是 tel，pattern 限制为 1 开头、第二位 3 到 9、后面 9 位数字 -->
+                        </div> <!-- 手机号项容器结束 -->
+
+                        <div class="form-item"> <!-- 第四项：主题的外层容器 -->
+                            <label for="topic">主题</label> <!-- 主题的标签 -->
+                            <select id="topic" name="topic" class="select-input" required> <!-- 下拉选择框；required 表示必须选一个，不能是空选项 -->
+                                <option value="">请选择留言主题</option> <!-- 默认的空选项，提示用户请选择 -->
+                                <option value="suggest">网站建议</option> <!-- 选项：网站建议，value 是提交时真正传出去的值 -->
+                                <option value="study">学习交流</option> <!-- 选项：学习交流 -->
+                                <option value="other">其他</option> <!-- 选项：其他 -->
+                            </select> <!-- 下拉框结束 -->
+                        </div> <!-- 主题项容器结束 -->
+
+                        <div class="form-item"> <!-- 第五项：留言内容的外层容器 -->
+                            <label for="message">留言</label> <!-- 留言的标签 -->
+                            <textarea id="message" name="message" class="textarea-input" placeholder="请输入留言内容" required></textarea> <!-- 多行文本输入框；rows 和 cols 会被 CSS 覆盖，required 必填 -->
+                        </div> <!-- 留言项容器结束 -->
+
+                        <div class="form-item"> <!-- 最后一项：按钮的外层容器 -->
+                            <label>&nbsp;</label> <!-- 一个不显示文字的 label，用来和上面的输入框对齐 -->
+                            <input type="submit" value="提交留言" class="btn"> <!-- 提交按钮，type 是 submit，点击提交表单 -->
+                            <input type="reset" value="重置" class="btn btn-reset"> <!-- 重置按钮，type 是 reset，点击清空表单 -->
+                        </div> <!-- 按钮项容器结束 -->
+
+                    </form> <!-- 留言表单结束 -->
+                </section> <!-- 留言表单面板结束 -->
+
+                <p class="back-link"><a href="index.html">← 返回首页</a></p> <!-- 返回首页的链接 -->
+            </main> <!-- 左侧主内容区结束 -->
+
+
+
+            <aside class="sidebar">
+                <div class="widget"> <!-- 侧栏小模块：联系方式 -->
+                    <h3>联系方式</h3> <!-- 联系方式模块的标题 -->
+                    <ul> <!-- 联系方式列表 -->
+                        <li>姓名：徐洋洋</li> <!-- 联系方式：姓名 -->
+                        <li>学校：河南财经政法大学</li> <!-- 联系方式：学校 -->
+                        <li>专业：软件工程（专升本）</li> <!-- 联系方式：专业 -->
+                        <li>学号：2026325010858</li> <!-- 联系方式：学号 -->
+                    </ul> <!-- 联系方式列表结束 -->
+                </div> <!-- 联系方式模块结束 -->
+                <div class="widget"> <!-- 侧栏小模块：关于留言 -->
+                    <h3>关于留言</h3> <!-- 关于留言模块的标题 -->
+                    <p>现在网站只学了 HTML 和 CSS，表单还没有后端接收。点提交后只是把填的内容带在地址栏里刷新当前页，并不会真的保存到数据库。<br>等以后学了 JavaScript 和后端，我再把留言功能补完整。</p> <!-- 说明文字：表单没有后端，提交只会刷新页面；br 是换行 -->
+                </div> <!-- 关于留言模块结束 -->
+            </aside> <!-- 右侧边栏结束 -->
+        </div> <!-- 主体版心结束 -->
+    </div> <!-- 主体外层结束 -->
+
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 徐洋洋的个人主页</p>
+            <p>河南财经政法大学 · 软件工程（专升本）</p>
+        </div>
+    </footer>
+</body>
+</html>
